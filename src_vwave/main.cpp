@@ -14,6 +14,7 @@
  * Auto-detect searches upward from CWD for a live .vtool/wave_run/ directory.
  */
 
+#include <algorithm>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -689,6 +690,12 @@ int main(int argc, char** argv) {
             opts.fsdb_path = opts.scope_path;
         return cmd_open(opts);
     }
+
+    // A mistyped command must not be reported as a missing waveform
+    static const std::vector<std::string> known = {
+        "close", "status", "info", "scopes", "signals", "signal-info", "find", "get-value", "edge", "vc-count"};
+    if (std::find(known.begin(), known.end(), opts.command) == known.end())
+        throw std::runtime_error("Unknown command: " + opts.command + " (see vwave --help)");
 
     // ── RunDir for all other commands ──
     wave::RunDir run_dir;

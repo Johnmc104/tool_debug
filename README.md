@@ -1,4 +1,4 @@
-# tool_wave v1.12 — FSDB 波形读取 & 网表信号追踪
+# tool_wave v1.13 — FSDB 波形读取 & 网表信号追踪
 
 命令行工具集。vwave 支持 NPI 和动态加载 FsdbReader 两种后端，vsignal 使用 Verdi NPI。包含两个独立工具：
 
@@ -114,6 +114,10 @@ FFR 支持四态数字信号、宽总线、位选/片选、unpacked/packed struc
 绑定 Verdi 2022、2024、2026 NPI 的三套 vsignal worker。两个 CLI 都不链接 NPI；NPI/FFR worker 在实际执行节点加载配套厂商库和许可证环境。
 
 CentOS 7/glibc 2.17 已验证 **2022 reader** 的完整 open、查询和 close。2026 reader 自身需要更高 glibc，动态加载不能降低该要求。构建时静态链接 C++ 运行库，以减少用户切换 EDA 后的 GLIBCXX 冲突；发布仍应核验生成二进制的 GLIBC 要求。
+
+### v1.13 发布说明
+
+- 命令写错时提示 `Unknown command`，不再误报成“没有打开的波形 / 设计”；退出码仍是 1。
 
 ### v1.12 发布说明
 

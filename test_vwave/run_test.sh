@@ -76,6 +76,14 @@ if [[ -f "$FSDB" ]]; then pass; else fail "not found"; exit 1; fi
 log_test "vwave binary exists"
 if [[ -x "$VWAVE" ]]; then pass; else fail "not found"; exit 1; fi
 
+# ─── T0: Unknown command, no waveform open ──────────────────────────────────
+
+log_section "T0: Unknown Command"
+
+OUT=$(cd / && $TIMEOUT_CMD "$VWAVE" nosuch 2>&1 || echo "rc=$?")
+log_test "without a waveform: names the command, rc 1"
+if assert_has "$OUT" 'Unknown command: nosuch' && assert_has "$OUT" 'rc=1'; then pass; else fail "$OUT"; fi
+
 # ─── T1: Open waveform ───────────────────────────────────────────────────────
 
 log_section "T1: Open Waveform"

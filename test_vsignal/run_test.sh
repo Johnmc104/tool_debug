@@ -83,6 +83,13 @@ if [ -z "$VCS_CMD" ] || [ ! -x "$VCS_CMD" ]; then
     exit 1
 fi
 
+# ── Unknown command, with no design open ─────────────────────────────────────
+set +e
+RESULT=$(cd / && "$VSIGNAL" nosuch 2>&1); RC=$?
+set -e
+check "unknown command is named" "$RESULT" "Unknown command: nosuch"
+check_rc "unknown command exits 1" $RC 1
+
 # ── Step 1: Build KDB ────────────────────────────────────────────────────────
 echo ""
 echo "── Step 1: Build KDB database ──"

@@ -596,6 +596,14 @@ int main(int argc, char** argv) {
         return cmd_open(opts, design_source, design_args);
     }
 
+    // A mistyped command must not be reported as a missing design
+    static const std::vector<std::string> known = {
+        "close", "status", "info", "driver", "load", "fanin", "fanout", "trace", "conn"};
+    if (std::find(known.begin(), known.end(), opts.command) == known.end()) {
+        std::cerr << "Error: Unknown command: " << opts.command << " (see vsignal --help)\n";
+        return 1;
+    }
+
     // ── RunDir for all other commands ──
     vsignal::RunDir run_dir;
     if (!resolve_run_dir(opts.run_dir_override, run_dir))
